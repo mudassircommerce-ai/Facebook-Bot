@@ -19,6 +19,7 @@
 import hashlib
 import json
 import os
+import time
 import urllib.request
 
 _UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -44,8 +45,14 @@ def _sha(path: str) -> str:
 
 
 def _get(url: str, timeout: int = 20) -> bytes:
+    # Cache-bust: GitHub raw CDN ~5 min cache karta hai, is liye har fetch par
+    # unique ?t=<time> lagao — warna owner ka push (stop/keys/update) bots tak
+    # der se pohanchta tha. Unique query se CDN fresh copy deta hai.
+    sep = "&" if "?" in url else "?"
+    url = f"{url}{sep}t={int(time.time())}"
     req = urllib.request.Request(
-        url, headers={"User-Agent": _UA, "Cache-Control": "no-cache"})
+        url, headers={"User-Agent": _UA, "Cache-Control": "no-cache",
+                      "Pragma": "no-cache"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
