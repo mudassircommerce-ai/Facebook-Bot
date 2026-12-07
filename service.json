@@ -1,9 +1,7 @@
 {
  "enabled": true,
- "message": "Your bot is paused by the administrator.",
- "off": [
-  "Hassan"
- ],
- "ts": "2026-12-07T14:03:22",
- "sig": "VlZWUZagLQt8Vt988v_wGYICuKVVgtPNc9N9Zve_tj8q9HkEe9KiSDrUPPR62C-TB3lQiwEQNafXosS06d-jLhYKlD5O6gWLSriEReWGDVG6q0KzD4BFminxxIEYwm3lbKozLucBb4dMAHP1jo7xOrPnAxnv9mWSU2syyvS83YWU0pQMtcQggtrdlvxHlSt4PWUX-qZgPDh6A2e8mFuFQ-IFHyTXUZT1StC8hIlR-pFeXGo6mZ2y5M07U32_FMdiEQuncCK2rd1-3EsN4D4L1Q28KD2y7-Rxuo9MNm0eJu-8kN0xYx_3WjKtll7bwBySch0n0I2mFFnGo1hU1cq_VA"
+ "message": "",
+ "off": [],
+ "ts": "2026-12-07T14:06:19",
+ "sig": "JPFYJMtA6YTmd6NEAFagwRPN-Gvbg2NIdMvkxYT7Px0bWj-CFbORDKFvqmPMrZTsdjuxuqw1dnl2gJWEdi0RLvkhR2DIwpA90_rZ9qzhQvMerldOYnSkdWMli2htKD9zWVGcN0mu82z7MSJb1z7iFlT7PszYx4PmMMDnmiCXMzOTM9ZY1RNw3V2jAr5J0Jm1pvBERUQNSaffLfD45tqdSgymDzkycKQVCc-BLS9JI2aN4_BdOMMnfSbqsbqc_nT2kio0N6Osxjor8ndUb-R1JcrwVpq1zJUsu8B6wuWCRH0DyoRae4MZin8k07CXymTUHjda-70kR9vqymufrh4Fvw"
 }
