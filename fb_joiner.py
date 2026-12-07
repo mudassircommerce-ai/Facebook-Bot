@@ -38,7 +38,7 @@ import activity as activity_mod
 from activity import ActivityLog
 
 # Har 2 min pe heartbeat + license re-check
-LICENSE_RECHECK_SEC = 120
+LICENSE_RECHECK_SEC = 60
 
 # ── Multi-Account Support ────────────────────────────────────────
 # Har account apna alag browser profile (apna login) aur apni alag
@@ -101,6 +101,13 @@ AUTOPOST_BATCH_REST_SEC  = 600     # 10 min
 JOIN_BURST_SIZE      = 10
 JOIN_BURST_REST_MIN  = 15 * 60     # 15 min
 JOIN_BURST_REST_MAX  = 20 * 60     # 20 min
+
+
+def _is_owner_key(config) -> bool:
+    """Owner ki apni key (license employee naam 'Developer' = ADMIN FB BOT).
+    Yeh key remote STOP (service.json) se IMMUNE hai — admin isay band nahi
+    kar sakta. (Flag 'developer' par nahi, kyunke ab sab keys developer hain.)"""
+    return (config.get("employee", "").strip().lower() == "developer")
 
 def _bump_activity():
     """Joining loop ne abhi kuch kiya — stall-watchdog ka timer reset."""
@@ -4222,6 +4229,8 @@ async def playwright_main(config):
                         getattr(lic, "UPDATE_URL", ""), config.get("employee", ""))
                 except Exception:
                     _sok, _smsg = True, ""
+                if _is_owner_key(config):
+                    _sok, _smsg = True, ""   # owner key stop se immune
                 if not _sok:
                     send_ui("log", text=f"⏸️  {_smsg} — stopping the bot.")
                     if act:
@@ -6317,6 +6326,8 @@ async def _preflight_main(config):
         import updater as _u
         _sok, _sm = await asyncio.to_thread(
             _u.service_allows, getattr(lic, "UPDATE_URL", ""), config.get("employee", ""))
+        if _is_owner_key(config):
+            _sok, _sm = True, ""   # owner key stop se immune
         rows.append(("Admin switch", "ok" if _sok else "fail",
                      "allowed" if _sok else (_sm or "paused by the administrator")))
     except Exception:
@@ -6448,6 +6459,8 @@ def run_playwright(config):
                                           config.get("employee", ""))
     except Exception:
         _sok, _smsg = True, ""
+    if _is_owner_key(config):
+        _sok, _smsg = True, ""   # owner key stop se immune
     if not _sok:
         send_ui("log", text=f"⏸️  {_smsg}")
         send_ui("log", text=f"   The administrator has paused this bot — try START later.  "
