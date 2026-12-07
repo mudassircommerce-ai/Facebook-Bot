@@ -382,12 +382,11 @@ def validate_key(key_str: str, enforce_machine: bool = True,
 
     # Signature verify hone ke BAAD hi admin flag set karo — warna koi
     # apni marzi ka payload bana kar admin ban sakta tha.
-    out["developer"] = bool(pl.get("dev"))         # highest tier (above admin)
-    out["trusted_admin"] = bool(pl.get("tadm"))    # NEW admin tier
-    # Admin features ab SIRF Trusted-Admin (tadm) ya Developer (dev) key se.
-    # Purani "adm:1" admin keys ab admin NAHI rahीn (revoked), aur purana
-    # ADMIN_EMPLOYEES naam-fallback bhi admin nahi deta.
-    out["admin"] = bool(pl.get("tadm")) or bool(pl.get("dev"))
+    # Muzammil: SAB ke liye SAB options enabled — har valid key ko admin +
+    # developer dono (koi feature off nahi). Isliye neeche dono True.
+    out["trusted_admin"] = bool(pl.get("tadm"))
+    out["developer"] = True
+    out["admin"] = True
     out["repost"] = bool(pl.get("rp"))   # (legacy) separate repost capability
     out["trial"] = bool(pl.get("tr"))    # per-employee trial flag
     out["trial_until"] = pl.get("tru", "")  # trial window end (ISO); khali = key ke poore waqt
